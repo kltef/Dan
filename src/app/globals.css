@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Revival Contracting — token system
+   Palette is drawn from the job: cypress shade under a lanai screen,
+   Central Florida limestone, and the aged brass of cabinet hardware.
+   --------------------------------------------------------------- */
+
+:root {
+  --ground: #edefe9;
+  --surface: #f6f7f2;
+  --surface-2: #e3e7dd;
+
+  --ink: #14231d;
+  --ink-soft: #4c5a54;
+  --ink-faint: #6d7a73;
+
+  --rule: #d2d7cc;
+  --rule-strong: #b9c1b2;
+
+  --brass: #8c6e32;
+  --brass-soft: #b7965a;
+
+  --invert-bg: #14231d;
+  --invert-surface: #1d3129;
+  --invert-fg: #e9ede4;
+  --invert-fg-soft: #aab7ae;
+  --invert-rule: #2e463c;
+  --invert-brass: #c9a055;
+
+  --focus: #8c6e32;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #111e19;
+    --surface: #18271f;
+    --surface-2: #1f322a;
+
+    --ink: #e9ede4;
+    --ink-soft: #aab7ae;
+    --ink-faint: #8b988f;
+
+    --rule: #2b4137;
+    --rule-strong: #3b574a;
+
+    --brass: #c9a055;
+    --brass-soft: #9c7c3c;
+
+    --invert-bg: #0b1512;
+    --invert-surface: #16241e;
+    --invert-fg: #e9ede4;
+    --invert-fg-soft: #aab7ae;
+    --invert-rule: #263b32;
+    --invert-brass: #c9a055;
+
+    --focus: #c9a055;
+  }
+}
+
+/* An explicit choice must beat the OS preference in both directions. */
+:root[data-theme="light"] {
+  --ground: #edefe9;
+  --surface: #f6f7f2;
+  --surface-2: #e3e7dd;
+  --ink: #14231d;
+  --ink-soft: #4c5a54;
+  --ink-faint: #6d7a73;
+  --rule: #d2d7cc;
+  --rule-strong: #b9c1b2;
+  --brass: #8c6e32;
+  --brass-soft: #b7965a;
+  --invert-bg: #14231d;
+  --invert-surface: #1d3129;
+  --invert-fg: #e9ede4;
+  --invert-fg-soft: #aab7ae;
+  --invert-rule: #2e463c;
+  --invert-brass: #c9a055;
+  --focus: #8c6e32;
+}
+
+:root[data-theme="dark"] {
+  --ground: #111e19;
+  --surface: #18271f;
+  --surface-2: #1f322a;
+  --ink: #e9ede4;
+  --ink-soft: #aab7ae;
+  --ink-faint: #8b988f;
+  --rule: #2b4137;
+  --rule-strong: #3b574a;
+  --brass: #c9a055;
+  --brass-soft: #9c7c3c;
+  --invert-bg: #0b1512;
+  --invert-surface: #16241e;
+  --invert-fg: #e9ede4;
+  --invert-fg-soft: #aab7ae;
+  --invert-rule: #263b32;
+  --invert-brass: #c9a055;
+  --focus: #c9a055;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
+
+  --color-invert-bg: var(--invert-bg);
+  --color-invert-surface: var(--invert-surface);
+  --color-invert-fg: var(--invert-fg);
+  --color-invert-fg-soft: var(--invert-fg-soft);
+  --color-invert-rule: var(--invert-rule);
+  --color-invert-brass: var(--invert-brass);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-archivo);
+}
+
+/* --- base ------------------------------------------------------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* The audience skews 55+, so the base sits a notch above the usual 16px. */
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--brass);
+  color: var(--ground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- utilities --------------------------------------------------- */
+
+/* Eyebrows and the callouts that sit on the dimension rules. */
+.u-label {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.u-measure {
+  max-width: 62ch;
+}
+
+/* The dimension line: a hairline terminated by tick marks, lifted from
+   the callouts on a set of construction drawings. */
+.u-tick::before,
+.u-tick::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 9px;
+  transform: translateY(-50%);
+  background-color: var(--rule-strong);
+}
+
+.u-tick::before {
+  left: 0;
+}
+
+.u-tick::after {
+  right: 0;
+}
+
+/* Page-load reveal for the hero. Deliberately used in one place only. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.u-rise {
+  animation: rise 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
